@@ -1,11 +1,13 @@
 from django.contrib.auth import authenticate, login, logout
-from rest_framework import status
+from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import UserSerializer
 
 # Create your views here.
 class LoginView(APIView):
+    """Vista de login de un usuario"""
+
     def post(self, request):
         # Recuperando las credenciales y autenticando al usuario
         email = request.data.get('email', None)
@@ -23,8 +25,16 @@ class LoginView(APIView):
 
 
 class LogoutView(APIView):
+    """Vista de logout de un usuario"""
+
     def post(self, request):
         # Borrando la información de sesión
         logout(request)
         # Devolviendo la respuesta al cliente
         return Response(status=status.HTTP_200_OK)
+
+
+class SignupView(generics.CreateAPIView):
+    """Vista de registro de un usuario"""
+
+    serializer_class = UserSerializer
