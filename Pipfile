@@ -9,6 +9,7 @@ djangorestframework = "*"
 pylint = "*"
 pylint-django = "*"
 pylint-celery = "*"
+django-rest-passwordreset = "*"
 
 [dev-packages]
 

@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 from .views import LoginView, LogoutView, SignupView
 
 urlpatterns = [
@@ -11,4 +11,8 @@ urlpatterns = [
          
     path('auth/signup/',
          SignupView.as_view(), name='auth_signup'),
+
+    path('auth/reset/',
+         include('django_rest_passwordreset.urls',
+                 namespace='password_reset')),
 ]

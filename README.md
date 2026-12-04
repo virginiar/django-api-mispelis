@@ -2,7 +2,9 @@
 Proyecto para practicar Django creando una REST API para un portal de películas con Django REST Framework.
 Basado en el curso [Curso Práctico de Django: Desarrollo Web Backend con Python](udemy.com/course/curso-django-2-practico-desarrollo-web-python-3/).
 
-Sistemas desarrollados
+La gestión de contraseñas se realiza con [django-rest-passwordreset](https://pypi.org/project/django-rest-passwordreset).
+
+Sistemas desarrollados:
 - Sistema de autenticación
 - Sistema de películas
 - Sistema de búsqueda
@@ -13,6 +15,7 @@ Sistemas desarrollados
 - Instalación de paquetes
 ```bash
 pipenv install django djangorestframework pylint pylint-django pylint-celery
+pipenv install django-rest-passwordreset
 ```
 
 - Creación del proyecto
@@ -40,4 +43,5 @@ La ejecución se realiza con:
 ```bash
 pipenv run server
 ```
+
 
