@@ -5,6 +5,9 @@ from django.utils.text import slugify
 # Create your models here.
 class Film(models.Model):
     """Modelo para películas"""
+    def path_to_film(self, instance, filename):
+        return f'films/{instance.id}/{filename}'
+
     id = models.UUIDField(  # uuid en lugar de id clásica autoincremental
         primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(
@@ -19,6 +22,10 @@ class Film(models.Model):
         max_length=150, null=True, blank=True, verbose_name="URL youtube")
     genres = models.ManyToManyField(
         'FilmGenre', related_name="film_genres", verbose_name="Géneros")
+    image_thumbnail = models.ImageField(
+        upload_to=path_to_film, null=True, blank=True, verbose_name="Miniatura")
+    image_wallpaper = models.ImageField(
+        upload_to=path_to_film, null=True, blank=True, verbose_name="Cartel")
 
     class Meta:
         verbose_name = "Película"

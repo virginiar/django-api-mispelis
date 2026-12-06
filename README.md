@@ -14,8 +14,11 @@ Sistemas desarrollados:
 ## Instalación con Pipenv
 - Instalación de paquetes
 ```bash
-pipenv install django djangorestframework pylint pylint-django pylint-celery
+pipenv install django pylint pylint-django pylint-celery
+pipenv install djangorestframework
 pipenv install django-rest-passwordreset
+pipenv install django-cors-headers
+pipenv install Pillow
 ```
 
 - Creación del proyecto
