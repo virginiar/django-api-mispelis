@@ -46,6 +46,7 @@ INSTALLED_APPS = [
 
     # Django custom apps
     'authentication',
+    'films',
 ]
 
 # Custom user model
