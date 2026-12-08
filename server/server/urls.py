@@ -19,9 +19,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework import routers
+from films import views as film_views
 
 # API router
 router = routers.DefaultRouter()
+router.register('films', film_views.FilmViewSet, basename='Film')
+router.register('genres', film_views.GenreViewSet, basename='FilmGenre')
 
 urlpatterns = [
     # Admin routes
