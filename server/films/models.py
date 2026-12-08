@@ -5,7 +5,7 @@ from django.utils.text import slugify
 # Create your models here.
 class Film(models.Model):
     """Modelo para películas"""
-    def path_to_film(self, instance, filename):
+    def path_to_film(instance, filename):
         return f'films/{instance.id}/{filename}'
 
     id = models.UUIDField(  # uuid en lugar de id clásica autoincremental
