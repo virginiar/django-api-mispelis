@@ -50,3 +50,13 @@ def password_reset_token_created(sender, instance, reset_password_token, *args, 
         usando el token '{reset_password_token.key}' 
         desde la API http://localhost:8000/api/auth/reset/confirm/.\n\n"""
         )
+
+
+class ProfileView(generics.RetrieveUpdateAPIView):
+    """Vista del perfil del usuario"""
+    serializer_class = UserSerializer
+    http_method_names = ['get', 'patch']
+
+    def get_object(self):
+        if self.request.user.is_authenticated:
+            return self.request.user

@@ -1,5 +1,5 @@
 from django.urls import include, path
-from .views import LoginView, LogoutView, SignupView
+from .views import LoginView, LogoutView, ProfileView, SignupView
 
 urlpatterns = [
     # Auth views
@@ -15,4 +15,8 @@ urlpatterns = [
     path('auth/reset/',
          include('django_rest_passwordreset.urls',
                  namespace='password_reset')),
+
+    # Profile views
+    path('user/profile/',
+         ProfileView.as_view(), name='user_profile'),
 ]
