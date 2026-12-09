@@ -8,8 +8,9 @@ class FilmViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = FilmSerializer
 
     # Sistema de filtros
-    filter_backends = [filters.SearchFilter]
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['title', 'year', 'genres__name']
+    ordering_fields = ['title', 'year', 'genres__name']
 
 
 class GenreViewSet(viewsets.ReadOnlyModelViewSet):
