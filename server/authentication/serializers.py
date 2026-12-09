@@ -15,7 +15,36 @@ class UserSerializer(serializers.ModelSerializer):
         model = get_user_model()
         fields = ('email', 'username', 'password', 'avatar')
 
-    # Encriptando la contraseña
     def validate_password(self, value):
+        """Encriptando la contraseña"""
         return make_password(value)
-    
+
+    def validate_username(self, value):
+        """Validando que el nombre de usuario sea único"""
+        # Eliminando espacios
+        value = value.replace(" ", "")
+        try:
+            user = get_user_model().objects.get(username=value)
+            # Permitir enviar el nombre de usuario actual
+            if user == self.instance:
+                return value
+        except get_user_model().DoesNotExist:
+            return value
+        raise serializers.ValidationError("Nombre de usuario en uso")
+
+    def validate_email(self, value):
+        """Validando que el email sea único"""
+        # Comprobar si ya existe un usuario registrado con ese email
+        try:
+            get_user_model().objects.get(email=value)
+        except get_user_model().DoesNotExist:
+            return value
+        # En cualquier otro caso la validación fallará
+        raise serializers.ValidationError("Email en uso")
+
+    # Evitando que se pueda editar el email
+    def update(self, instance, validated_data):
+        # Previniendo el borrado
+        validated_data.pop('email', None)
+        # Continuando la ejecución
+        return super().update(instance, validated_data)
