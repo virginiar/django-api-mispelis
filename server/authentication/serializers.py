@@ -8,10 +8,12 @@ class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         min_length=8,
         write_only=True)
+    avatar = serializers.ImageField(
+        required=False, allow_null=True)
 
     class Meta:
         model = get_user_model()
-        fields = ('email', 'username', 'password')
+        fields = ('email', 'username', 'password', 'avatar')
 
     # Encriptando la contraseña
     def validate_password(self, value):
