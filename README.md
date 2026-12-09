@@ -19,6 +19,7 @@ pipenv install djangorestframework
 pipenv install django-rest-passwordreset
 pipenv install django-cors-headers
 pipenv install Pillow
+pipenv install django-filter
 ```
 
 - Creación del proyecto

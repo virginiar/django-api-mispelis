@@ -1,3 +1,4 @@
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, viewsets
 from .models import Film, FilmGenre
 from .serializers import FilmSerializer, FilmGenreSerializer
@@ -8,9 +9,15 @@ class FilmViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = FilmSerializer
 
     # Sistema de filtros
-    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [DjangoFilterBackend,
+                       filters.SearchFilter, 
+                       filters.OrderingFilter]
     search_fields = ['title', 'year', 'genres__name']
     ordering_fields = ['title', 'year', 'genres__name']
+    filterset_fields = {
+        'year': ['lte', 'gte'],  # Año menor o igual, mayor o igual que
+        'genres': ['exact']      # Género exacto
+    }
 
 
 class GenreViewSet(viewsets.ReadOnlyModelViewSet):

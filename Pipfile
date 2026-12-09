@@ -12,6 +12,7 @@ pylint-celery = "*"
 django-rest-passwordreset = "*"
 django-cors-headers = "*"
 pillow = "*"
+django-filter = "*"
 
 [dev-packages]
 

@@ -41,8 +41,9 @@ INSTALLED_APPS = [
 
     # Django external apps
     'corsheaders',
-    'rest_framework',
+    'django_filters',
     'django_rest_passwordreset',
+    'rest_framework',
 
     # Django custom apps
     'authentication',
