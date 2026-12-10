@@ -1,5 +1,6 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import filters, status, views, viewsets
+from rest_framework import (authentication, filters, permissions,
+                            status, views, viewsets)
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from .models import Film, FilmGenre, FilmUser
@@ -62,6 +63,9 @@ class GenreViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class FilmUserViewSet(views.APIView):
+    authentication_classes = [authentication.SessionAuthentication]
+    permission_classes = [permissions.IsAuthenticated]
+    
     # El método GET devolverá las peliculas del usuario
     def get(self, request, *args, **kwargs):
         queryset = FilmUser.objects.filter(user=self.request.user)
