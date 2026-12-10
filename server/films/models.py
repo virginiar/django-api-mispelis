@@ -1,4 +1,6 @@
 import uuid
+from django.conf import settings
+from django.core.validators import MaxValueValidator
 from django.db import models
 from django.utils.text import slugify
 
@@ -52,3 +54,26 @@ class FilmGenre(models.Model):
     def save(self, *args, **kwargs):
         self.slug = slugify(self.name)
         super(FilmGenre, self).save(*args, **kwargs)
+
+
+class FilmUser(models.Model):
+    """Modelo para películas de cada usuario"""
+    STATUS_CHOICES = (
+        (0, "Sin estado"),
+        (1, "Vista"),
+        (2, "Quiero verla"))
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE)
+    film = models.ForeignKey(Film, on_delete=models.CASCADE)
+    state = models.PositiveSmallIntegerField(
+        choices=STATUS_CHOICES, default=0)  # Al crearse sin estado se borra
+    favorite = models.BooleanField(
+        default=False)
+    note = models.PositiveSmallIntegerField(
+        null=True, validators=[MaxValueValidator(10)])
+    review = models.TextField(null=True)
+
+    class Meta:
+        unique_together = ['film', 'user']
+        ordering = ['film__title']
