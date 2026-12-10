@@ -43,7 +43,8 @@ class FilmViewSet(viewsets.ReadOnlyModelViewSet):
                        filters.SearchFilter,
                        filters.OrderingFilter]
     search_fields = ['title', 'year', 'genres__name']
-    ordering_fields = ['title', 'year', 'genres__name']
+    ordering_fields = ['title', 'year', 'genres__name',
+                       'favorites', 'average_note']
     filterset_fields = {
         'year': ['lte', 'gte'],  # Año menor o igual, mayor o igual que
         'genres': ['exact']      # Género exacto
